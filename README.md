@@ -34,5 +34,9 @@ De dedicated **16:9 breedbeeld TV-editie** van **Martin's Radio Mixer** (volledi
 4. **Martin's Radio Mixer** staat nu met eigen retro neon-banner op je Philips TV-startscherm — en krijgt alle toekomstige verbeteringen automatisch binnen via GitHub Pages!
 
 ### Eenmalige Spotify-tip voor deze nieuwe TV-repo:
-Voeg in je [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) bij je bestaande app één extra **Redirect URI** toe (laat je bestaande `.../radiomixer/` gewoon staan!):
-- `https://martinstroetinga.github.io/radiomixer-tv/`
+1. Voeg in je [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) bij je bestaande app één extra **Redirect URI** toe (laat je bestaande `.../radiomixer/` gewoon staan!):
+   - `https://martinstroetinga.github.io/radiomixer-tv/`
+2. **Blijft het Spotify-inlogscherm zwart op je Philips TV?** Gebruik dan de ingebouwde **📺 TV-Koppelcode**:
+   - Open https://martinstroetinga.github.io/radiomixer-tv/ even op je **laptop of telefoon** en log daar in met Spotify.
+   - Klik onder *⚙️ Instellingen → Spotify* op **`📤 Kopieer TV-Koppelcode`**.
+   - Plak die `MRMTV1:...` code op je Philips TV (bijv. via het toetsenbord van de *Google Home*-app) en klik op **`✓ Koppel TV met code`** — direct gekoppeld!

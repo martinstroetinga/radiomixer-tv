@@ -3977,9 +3977,10 @@
     }
 
     /* =========================================================================
-       DEDICATED 16:9 PHILIPS AMBILIGHT ANDROID TV EDITION (tv.html)
-       Designed from the ground up for 1920x1080 / 4K 16:9 couch viewing (3-4m),
-       full-bleed Ambilight color edges, and Philips Android TV D-pad remote!
+       DEDICATED 16:9 PHILIPS AMBILIGHT ANDROID TV EDITION (v6.8)
+       Exact 1280x720 logical TV stage auto-scaled via fitTvViewport() so EVERY
+       Philips Android TV (960x540 xhdpi, 1280x720, 1920x1080, 4K) renders with
+       100% pixel-perfect 16:9 proportions, ZERO clipping, and full WebView compat!
        ========================================================================= */
     html, body.tv-edition {
       width: 100vw;
@@ -3988,12 +3989,10 @@
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
+      position: relative;
     }
     body.tv-edition {
-      display: flex !important;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: block !important;
       user-select: none;
     }
     body.tv-edition .top-toolbar,
@@ -4007,16 +4006,38 @@
       display: none !important;
     }
 
-    /* Full-bleed 16:9 widescreen cabinet filling the TV for maximal Ambilight immersion */
+    /* Full-viewport steam canvas (explicit top/right/bottom/left for older TV WebView) */
+    body.tv-edition.theme-station .station-steam-canvas {
+      top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
+    }
+
+    /* Exact 1280x720 Logical TV Stage Scaler (scaled cleanly to 960x540 / 1080p / 4K!) */
+    .tv-stage-scaler {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      transform: translate(-50%, -50%) scale(1);
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    /* Pixel-calibrated 16:9 widescreen cabinet inside 1280x720 logical TV stage */
     body.tv-edition .cabinet {
-      width: 96.6vw !important;
-      max-width: 1860px !important;
-      height: 94.2vh !important;
-      max-height: 1030px !important;
+      width: 1236px !important;
+      max-width: 1236px !important;
+      height: 684px !important;
+      max-height: 684px !important;
       margin: 0 !important;
       transform: none !important;
       display: flex;
       flex-direction: column;
+      box-sizing: border-box;
     }
     body.tv-edition .cabinet-inner {
       flex: 1;
@@ -4025,69 +4046,77 @@
       display: grid !important;
       grid-template-rows: auto minmax(0, 1fr) auto !important;
       grid-template-columns: 1fr !important;
-      gap: 1.35vh !important;
-      padding: 1.6vh 1.9vw 1.3vh !important;
+      gap: 10px !important;
+      padding: 12px 18px 10px !important;
       overflow: hidden;
+      box-sizing: border-box;
     }
 
-    /* --- 16:9 WIDESCREEN THEME PROPORTIONS --- */
+    /* --- 16:9 WIDESCREEN THEME PROPORTIONS (CALIBRATED FOR 1280x720) --- */
     /* 1. Wurlitzer 1015 Panoramic Cinema-Marquee Neon Glow Arch (Ambilight Heaven!) */
     body.tv-edition.theme-jukebox .cabinet {
-      border-radius: 130px 130px 42px 42px / 86px 86px 42px 42px !important;
-      padding: 22px 24px 20px !important;
+      border-radius: 112px 112px 36px 36px / 74px 74px 36px 36px !important;
+      padding: 18px 20px 16px !important;
     }
     body.tv-edition.theme-jukebox .cabinet::before {
-      border-radius: 126px 126px 38px 38px / 82px 82px 38px 38px !important;
-      padding: 14px !important;
+      top: 3px !important; right: 3px !important; bottom: 3px !important; left: 3px !important;
+      border-radius: 108px 108px 32px 32px / 70px 70px 32px 32px !important;
+      padding: 12px !important;
     }
     body.tv-edition.theme-jukebox .cabinet::after {
-      inset: -14px !important;
-      border-radius: 140px 140px 48px 48px / 96px 96px 48px 48px !important;
-      padding: 22px !important;
-      filter: blur(22px) !important;
+      top: -12px !important; right: -12px !important; bottom: -12px !important; left: -12px !important;
+      border-radius: 120px 120px 42px 42px / 82px 82px 42px 42px !important;
+      padding: 18px !important;
+      filter: blur(18px) !important;
       opacity: 0.88 !important;
     }
+    body.tv-edition.theme-jukebox .jb-ornaments {
+      top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
+    }
     body.tv-edition.theme-jukebox .jb-tube-gloss {
-      border-radius: 120px 120px 33px 33px / 77px 77px 33px 33px !important;
+      top: 7px !important; right: 7px !important; bottom: 7px !important; left: 7px !important;
+      border-radius: 103px 103px 28px 28px / 66px 66px 28px 28px !important;
     }
     body.tv-edition.theme-jukebox .jb-crown {
-      top: -14px !important;
-      width: 170px !important;
-      height: 46px !important;
+      top: -13px !important;
+      width: 148px !important;
+      height: 40px !important;
     }
     body.tv-edition.theme-jukebox .jb-clasp {
-      top: 96px !important;
+      top: 88px !important;
     }
     body.tv-edition.theme-jukebox .cabinet-inner {
-      border-radius: 112px 112px 28px 28px / 70px 70px 28px 28px !important;
-      padding: 1.5vh 2.2vw 1.2vh !important;
+      border-radius: 96px 96px 24px 24px / 60px 60px 24px 24px !important;
+      padding: 12px 20px 10px !important;
     }
     body.tv-edition.theme-jukebox .grille {
-      border-radius: 86px 86px 20px 20px / 54px 54px 20px 20px !important;
+      border-radius: 74px 74px 16px 16px / 46px 46px 16px 16px !important;
       height: auto !important;
-      min-height: 76px;
-      padding: 10px 34px !important;
+      min-height: 62px;
+      padding: 6px 28px !important;
       align-items: center !important;
     }
 
-    /* 2. Winamp & Studio & Hi-Fi & Walnut full 16:9 width */
+    /* 2. Winamp / DJ / Walnut / Hi-Fi / Studio full 1236px width */
     body.tv-edition.theme-winamp .cabinet,
-    body.tv-edition.theme-dj .cabinet,
-    body.tv-edition.theme-station .cabinet {
-      max-width: 1860px !important;
+    body.tv-edition.theme-dj .cabinet {
+      width: 1244px !important;
+      max-width: 1244px !important;
     }
 
     /* 3. Station theme 16:9 OPEN PANORAMIC VIEW: full Victorian hall + locomotive + live steam + HUGE Analog Clock! */
     body.tv-edition.theme-station:not(.zen-mode) {
       background-image:
-        linear-gradient(180deg, rgba(8, 14, 24, 0.28) 0%, rgba(8, 14, 24, 0.08) 48%, rgba(6, 11, 20, 0.68) 100%),
+        linear-gradient(180deg, rgba(8, 14, 24, 0.24) 0%, rgba(8, 14, 24, 0.06) 48%, rgba(6, 11, 20, 0.66) 100%),
         url("station-bg.jpg") !important;
       background-position: center 42% !important;
       background-size: cover !important;
     }
     body.tv-edition.theme-station .cabinet {
-      width: 97.6vw !important;
-      height: 96vh !important;
+      width: 1252px !important;
+      max-width: 1252px !important;
+      height: 696px !important;
+      max-height: 696px !important;
       padding: 0 !important;
       border: none !important;
       border-radius: 0 !important;
@@ -4100,7 +4129,8 @@
       display: grid !important;
       grid-template-rows: auto minmax(0, 1fr) auto !important;
       grid-template-columns: 1fr !important;
-      padding: 1.2vh 1.6vw 1vh !important;
+      padding: 6px 10px 6px !important;
+      gap: 8px !important;
       border: none !important;
       border-radius: 0 !important;
       background: transparent !important;
@@ -4109,35 +4139,35 @@
     body.tv-edition.theme-station .grille {
       display: grid !important;
       grid-template-columns: auto 1fr auto !important;
-      padding: 7px 18px !important;
-      min-height: 60px !important;
+      padding: 5px 16px !important;
+      min-height: 54px !important;
       border-radius: 14px !important;
-      background: linear-gradient(180deg, rgba(10, 16, 26, 0.72) 0%, rgba(10, 16, 26, 0.44) 100%) !important;
+      background: linear-gradient(180deg, rgba(10, 16, 26, 0.72) 0%, rgba(10, 16, 26, 0.42) 100%) !important;
       border: 1px solid rgba(217, 182, 114, 0.42) !important;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
     body.tv-edition.theme-station .vu-housing {
-      width: clamp(200px, 18vw, 280px) !important;
+      width: 220px !important;
     }
     body.tv-edition.theme-station .vu-face {
-      height: clamp(40px, 5vh, 52px) !important;
+      height: 40px !important;
     }
     body.tv-edition.theme-station .tv-stage-row {
       grid-template-columns: 1fr !important;
       grid-template-rows: minmax(0, 1fr) auto !important;
-      gap: 1vh !important;
+      gap: 8px !important;
     }
     body.tv-edition.theme-station .tv-hero-panel {
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      padding: 0.8vh 0 0 !important;
+      padding: 4px 0 0 !important;
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      gap: 0.8vh !important;
+      gap: 6px !important;
     }
     /* Hide digital clock & tuner in Station mode so the HUGE Analog Station Clock & steam loco shine! */
     body.tv-edition.theme-station:not(.zen-mode) .clock,
@@ -4155,7 +4185,7 @@
       flex: 0 0 auto !important;
       align-items: center;
       justify-content: center;
-      padding-top: 0.4vh;
+      padding-top: 2px;
     }
     body.tv-edition.theme-station .station-clock-banner {
       display: flex !important;
@@ -4175,14 +4205,14 @@
       min-height: 0;
     }
     body.tv-edition.theme-station .station-clock-svg {
-      width: clamp(220px, 34vh, 330px) !important;
-      height: clamp(220px, 34vh, 330px) !important;
-      filter: drop-shadow(0 0 28px rgba(255, 214, 128, 0.55)) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.88));
+      width: 248px !important;
+      height: 248px !important;
+      filter: drop-shadow(0 0 24px rgba(255, 214, 128, 0.55)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.88));
     }
     body.tv-edition.theme-station .tv-cards-col {
       display: grid !important;
       grid-template-columns: 1fr 1fr !important;
-      gap: 1.2vw !important;
+      gap: 14px !important;
       height: auto !important;
       align-items: stretch !important;
     }
@@ -4194,104 +4224,107 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-color: rgba(217, 182, 114, 0.52) !important;
-      padding: 1vh 1.1vw !important;
+      padding: 8px 14px !important;
     }
     body.tv-edition.theme-station .np-art {
-      width: clamp(54px, 7.6vh, 72px) !important;
-      height: clamp(54px, 7.6vh, 72px) !important;
+      width: 58px !important;
+      height: 58px !important;
     }
     body.tv-edition.theme-station .tv-cards-col .status-bar {
       grid-column: 1 / -1;
       background: rgba(10, 16, 26, 0.74) !important;
       backdrop-filter: blur(6px);
-      padding: 6px 14px !important;
+      padding: 5px 14px !important;
     }
     body.tv-edition.theme-station .tv-dock {
-      background: rgba(10, 16, 26, 0.80) !important;
+      background: rgba(10, 16, 26, 0.82) !important;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-color: rgba(217, 182, 114, 0.48) !important;
     }
 
-    /* --- ROW 1: SLIM WIDESCREEN TV HEADER / GRILLE --- */
+    /* --- ROW 1: SLIM WIDESCREEN TV HEADER / GRILLE (EXACT 1280px BUDGET) --- */
     body.tv-edition .grille {
       height: auto !important;
-      min-height: 74px;
-      padding: 10px 22px !important;
+      min-height: 60px;
+      padding: 6px 18px !important;
       display: grid !important;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-shrink: 0;
     }
     body.tv-edition .badge-plaque {
-      padding: 6px 14px;
+      padding: 5px 12px;
     }
     body.tv-edition .badge-plaque .brand {
-      font-size: clamp(1.02rem, 1.45vw, 1.4rem) !important;
-      letter-spacing: 0.14em;
+      font-size: 16.5px !important;
+      letter-spacing: 0.12em;
     }
     body.tv-edition .badge-plaque .sub {
-      font-size: clamp(0.62rem, 0.8vw, 0.78rem) !important;
+      font-size: 10.5px !important;
     }
     .tv-header-status {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
       position: relative;
       z-index: 2;
     }
     body.tv-edition .pill {
-      padding: 5px 12px;
-      font-size: clamp(0.66rem, 0.85vw, 0.82rem);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
     }
     body.tv-edition .leds {
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--surface-pill-border);
-      font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+      font-size: 10.5px;
+      white-space: nowrap;
     }
     body.tv-edition .vu-housing {
-      width: clamp(230px, 21vw, 350px) !important;
+      width: 248px !important;
       max-width: none !important;
-      padding: 5px 8px 4px;
+      padding: 4px 7px 3px;
     }
     body.tv-edition .vu-face {
-      height: clamp(46px, 6.2vh, 64px) !important;
+      height: 42px !important;
     }
     body.tv-edition .vu-label {
-      font-size: 0.6rem;
+      font-size: 9.5px;
     }
 
-    /* --- ROW 2: TRUE 16:9 WIDESCREEN CENTER STAGE --- */
+    /* --- ROW 2: TRUE 16:9 WIDESCREEN CENTER STAGE (700px LEFT | 446px RIGHT) --- */
     .tv-stage-row {
       min-height: 0;
       height: 100%;
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 1.6vw;
+      grid-template-columns: 700px minmax(0, 1fr);
+      gap: 16px;
       align-items: stretch;
       overflow: hidden;
     }
     body.tv-edition.theme-dj .tv-stage-row {
       grid-template-columns: 1fr;
       grid-template-rows: minmax(0, 1fr) auto;
-      gap: 1.1vh;
+      gap: 10px;
     }
 
-    /* Left Widescreen Hero Showcase Panel (Clock + Active Artwork / Jukebox Flip / Station Clock + Tuner) */
+    /* Left Widescreen Hero Showcase Panel */
     .tv-hero-panel {
       min-height: 0;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.2vh;
-      padding: 1.5vh 1.6vw !important;
+      gap: 10px;
+      padding: 12px 16px !important;
       overflow: hidden;
+      box-sizing: border-box;
     }
     body.tv-edition.theme-dj .tv-hero-panel {
       display: none !important;
@@ -4299,20 +4332,21 @@
     body.tv-edition .clock-row {
       display: flex !important;
       flex-direction: row !important;
-      align-items: baseline !important;
+      align-items: center !important;
       justify-content: space-between !important;
-      gap: 14px;
+      gap: 12px;
       margin: 0 !important;
       padding: 0 !important;
+      flex-shrink: 0;
     }
     body.tv-edition .clock {
-      font-size: clamp(2.8rem, 4.9vw, 4.9rem) !important;
+      font-size: 54px !important;
       line-height: 1;
     }
     body.tv-edition .source-tag {
-      font-size: clamp(0.84rem, 1.18vw, 1.15rem) !important;
-      padding: 7px 18px !important;
-      letter-spacing: 0.12em;
+      font-size: 14px !important;
+      padding: 6px 15px !important;
+      letter-spacing: 0.11em;
     }
 
     /* Dedicated Giant Active Album Hero Showcase (Walnoot, Hi-Fi, Studio, Winamp) */
@@ -4320,14 +4354,14 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: clamp(136px, 21vh, 210px) 1fr;
-      gap: 1.6vw;
+      grid-template-columns: 172px 1fr;
+      gap: 18px;
       align-items: center;
-      padding: 1.5vh 1.5vw;
-      border-radius: 20px;
+      padding: 14px 16px;
+      border-radius: 18px;
       background: rgba(0, 0, 0, 0.34);
       border: 1.5px solid var(--surface-bar-border);
-      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.55);
       overflow: hidden;
     }
     body.tv-edition.theme-jukebox .tv-hero-art-card,
@@ -4336,17 +4370,17 @@
       display: none !important;
     }
     .tv-hero-cover {
-      width: clamp(136px, 21vh, 210px);
-      height: clamp(136px, 21vh, 210px);
-      border-radius: 16px;
+      width: 172px;
+      height: 172px;
+      border-radius: 14px;
       overflow: hidden;
       border: 3px solid var(--brass);
       background: var(--surface-art);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 22px var(--amber-glow);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 20px var(--amber-glow);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.4rem;
+      font-size: 3.2rem;
       flex-shrink: 0;
     }
     .tv-hero-cover img {
@@ -4359,12 +4393,12 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       justify-content: center;
     }
     .tv-hero-kicker {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.74rem, 0.95vw, 0.95rem);
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -4372,7 +4406,7 @@
     }
     .tv-hero-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.5rem, 2.5vw, 2.45rem);
+      font-size: 28px;
       font-weight: 900;
       line-height: 1.12;
       color: var(--brass-bright);
@@ -4382,7 +4416,7 @@
       overflow: hidden;
     }
     .tv-hero-artist {
-      font-size: clamp(1rem, 1.45vw, 1.42rem);
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-sub);
       white-space: nowrap;
@@ -4391,66 +4425,76 @@
     }
     .tv-hero-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.68rem, 0.85vw, 0.85rem);
+      font-size: 11.5px;
       color: var(--brass);
       opacity: 0.9;
     }
 
-    /* Scaled-Up 16:9 TV Jukebox 3D Album Card-Flipper inside the Left Hero Panel! */
+    /* Pixel-Calibrated 16:9 TV Jukebox 3D Album Card-Flipper inside the 700px Left Panel! */
     body.tv-edition.theme-jukebox .jb-flip-stage {
       flex: 1;
       min-height: 0;
       display: grid !important;
-      grid-template-columns: 78px 1fr !important;
-      padding: 12px 14px !important;
+      grid-template-columns: 68px 1fr !important;
+      gap: 10px !important;
+      padding: 10px 12px !important;
       align-items: stretch !important;
     }
     body.tv-edition.theme-jukebox .jb-book {
       height: 100% !important;
-      min-height: 180px;
+      min-height: 190px;
     }
     body.tv-edition.theme-jukebox .jb-page-right,
     body.tv-edition.theme-jukebox .jb-flip-front {
-      grid-template-columns: clamp(128px, 19vh, 178px) 1fr !important;
-      gap: 14px !important;
-      padding: 12px 14px 12px 18px !important;
+      grid-template-columns: 118px 1fr !important;
+      gap: 10px !important;
+      padding: 10px 10px 10px 14px !important;
+    }
+    body.tv-edition.theme-jukebox .jb-flip-front,
+    body.tv-edition.theme-jukebox .jb-flip-back {
+      top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
     }
     body.tv-edition.theme-jukebox .jb-cover-frame {
-      width: clamp(128px, 19vh, 178px) !important;
-      height: clamp(128px, 19vh, 178px) !important;
+      width: 118px !important;
+      height: 118px !important;
     }
     body.tv-edition.theme-jukebox .jb-card-title {
-      font-size: clamp(1.1rem, 1.65vw, 1.55rem) !important;
+      font-size: 17px !important;
     }
     body.tv-edition.theme-jukebox .jb-card-artist {
-      font-size: clamp(0.84rem, 1.1vw, 1.05rem) !important;
+      font-size: 13px !important;
     }
     body.tv-edition.theme-jukebox .jb-code-badge,
     body.tv-edition.theme-jukebox .jb-source-pill {
-      font-size: clamp(0.68rem, 0.85vw, 0.82rem) !important;
+      font-size: 10.5px !important;
     }
-    body.tv-edition.theme-jukebox .jb-strip-title { font-size: clamp(0.72rem, 0.9vw, 0.86rem) !important; }
-    body.tv-edition.theme-jukebox .jb-strip-artist { font-size: clamp(0.6rem, 0.75vw, 0.72rem) !important; }
-    body.tv-edition.theme-jukebox .jb-left-brand { font-size: 0.78rem !important; }
-    body.tv-edition.theme-jukebox .jb-key-btn { font-size: 0.68rem !important; padding: 5px 0 !important; }
-    body.tv-edition.theme-jukebox .jb-flip-trigger { font-size: 0.66rem !important; padding: 6px 2px !important; }
+    body.tv-edition.theme-jukebox .jb-strip-title { font-size: 12px !important; }
+    body.tv-edition.theme-jukebox .jb-strip-artist { font-size: 10px !important; }
+    body.tv-edition.theme-jukebox .jb-left-brand { font-size: 11.5px !important; }
+    body.tv-edition.theme-jukebox .jb-key-btn { font-size: 10.5px !important; padding: 4px 0 !important; }
+    body.tv-edition.theme-jukebox .jb-flip-trigger { font-size: 10px !important; padding: 5px 2px !important; }
 
-    /* Scaled-Up 16:9 DJ Booth Turntable Stage */
+    /* Pixel-Calibrated 16:9 DJ Booth Turntable Stage */
     body.tv-edition.theme-dj .dj-stage {
       display: grid !important;
-      grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr) !important;
-      gap: 1.6vw !important;
+      grid-template-columns: minmax(0, 1fr) 236px minmax(0, 1fr) !important;
+      gap: 16px !important;
       height: 100%;
       min-height: 0;
       align-items: stretch !important;
     }
+    body.tv-edition.theme-dj .dj-deck {
+      padding: 8px 12px !important;
+      gap: 6px !important;
+      justify-content: space-between;
+    }
     body.tv-edition.theme-dj .dj-turntable-wrap {
-      width: clamp(190px, 31vh, 270px) !important;
-      height: clamp(190px, 31vh, 270px) !important;
+      width: 214px !important;
+      height: 214px !important;
     }
     body.tv-edition.theme-dj .dj-platter-well {
-      width: clamp(174px, 28.5vh, 248px) !important;
-      height: clamp(174px, 28.5vh, 248px) !important;
+      width: 196px !important;
+      height: 196px !important;
     }
     body.tv-edition.theme-dj .dj-pads-grid {
       display: none !important;
@@ -4458,8 +4502,16 @@
     body.tv-edition.theme-dj .tv-cards-col {
       display: grid !important;
       grid-template-columns: 1fr 1fr !important;
-      gap: 1.2vw !important;
+      gap: 12px !important;
       padding: 0 !important;
+      height: auto !important;
+    }
+    body.tv-edition.theme-dj .tv-cards-col .np-card {
+      padding: 8px 12px !important;
+    }
+    body.tv-edition.theme-dj .tv-cards-col .np-art {
+      width: 56px !important;
+      height: 56px !important;
     }
     body.tv-edition.theme-dj .tv-cards-col .status-bar {
       grid-column: 1 / -1;
@@ -4472,12 +4524,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.2vh;
+      gap: 10px;
     }
     body.tv-edition .now-playing-grid {
       display: flex !important;
       flex-direction: column !important;
-      gap: 1.2vh !important;
+      gap: 10px !important;
       flex: 1;
       min-height: 0;
       margin: 0 !important;
@@ -4488,20 +4540,20 @@
     body.tv-edition .np-card {
       flex: 1;
       min-height: 0;
-      padding: 1.3vh 1.2vw !important;
-      gap: 14px !important;
+      padding: 12px 14px !important;
+      gap: 12px !important;
       align-items: center;
     }
     body.tv-edition .np-art {
-      width: clamp(64px, 9.5vh, 92px) !important;
-      height: clamp(64px, 9.5vh, 92px) !important;
-      font-size: 2rem !important;
+      width: 74px !important;
+      height: 74px !important;
+      font-size: 1.8rem !important;
     }
     body.tv-edition .np-kicker {
-      font-size: clamp(0.72rem, 0.88vw, 0.88rem) !important;
+      font-size: 12px !important;
     }
     body.tv-edition .np-title {
-      font-size: clamp(1.02rem, 1.4vw, 1.38rem) !important;
+      font-size: 18px !important;
       white-space: normal !important;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -4509,21 +4561,21 @@
       overflow: hidden;
     }
     body.tv-edition .np-sub {
-      font-size: clamp(0.8rem, 1.05vw, 1.02rem) !important;
+      font-size: 13.5px !important;
     }
     body.tv-edition .sp-ctrl-btn {
-      width: 44px !important;
-      min-width: 44px !important;
-      height: 44px !important;
-      font-size: 1.15rem !important;
+      width: 38px !important;
+      min-width: 38px !important;
+      height: 38px !important;
+      font-size: 1rem !important;
     }
     body.tv-edition .status-bar {
       margin: 0 !important;
-      padding: 8px 14px !important;
+      padding: 7px 12px !important;
       border-radius: 12px;
       background: var(--surface-pill);
       border: 1px solid var(--surface-pill-border);
-      font-size: clamp(0.76rem, 0.95vw, 0.94rem) !important;
+      font-size: 12.5px !important;
       flex-shrink: 0;
     }
     body.tv-edition .tuner-wrap {
@@ -4531,66 +4583,66 @@
       flex-shrink: 0;
     }
     body.tv-edition .tuner-scale {
-      height: 36px !important;
+      height: 34px !important;
     }
 
-    /* --- ROW 3: LARGE TV REMOTE ACTION DOCK --- */
+    /* --- ROW 3: PIXEL-EXACT TV REMOTE ACTION DOCK (FITS 100% INSIDE 1164px!) --- */
     .tv-dock-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .tv-dock {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: nowrap;
-      padding: 8px 12px;
-      border-radius: 18px;
+      padding: 7px 10px;
+      border-radius: 16px;
       background: var(--surface-strip);
       border: 1.5px solid var(--surface-strip-border);
     }
     .tv-dock-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
     body.tv-edition .tv-dock .btn {
-      padding: 11px 18px !important;
-      font-size: clamp(0.82rem, 1.02vw, 1rem) !important;
+      padding: 8px 13px !important;
+      font-size: 13px !important;
       white-space: nowrap;
     }
     body.tv-edition .tv-dock .mini-btn,
     body.tv-edition .tv-dock .news-toggle-pill {
-      padding: 10px 14px !important;
-      font-size: clamp(0.76rem, 0.95vw, 0.92rem) !important;
+      padding: 8px 11px !important;
+      font-size: 12px !important;
       white-space: nowrap;
       border-radius: 999px;
     }
     .tv-vol-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
+      gap: 5px;
+      padding: 3px 7px;
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--surface-pill-border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--brass-bright);
     }
     .tv-vol-btn {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 1px solid var(--surface-mini-btn-border);
       background: var(--surface-mini-btn);
       color: var(--brass-bright);
-      font-size: 1rem;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -4602,9 +4654,9 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.6rem, 0.74vw, 0.74rem);
+      font-size: 10.5px;
       color: var(--text-sub);
-      padding: 0 8px;
+      padding: 0 6px;
       opacity: 0.85;
     }
 
@@ -4613,66 +4665,67 @@
     body.tv-edition button:focus-visible,
     body.tv-edition select:focus,
     body.tv-edition input:focus,
+    body.tv-edition textarea:focus,
     body.tv-edition .tv-focusable:focus,
     body.tv-edition .tv-focused {
       outline: 3.5px solid #ffe855 !important;
-      outline-offset: 3px !important;
-      box-shadow: 0 0 0 6px rgba(255, 232, 85, 0.25), 0 0 24px rgba(255, 232, 85, 0.75) !important;
-      transform: translateY(-2px) scale(1.04);
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px rgba(255, 232, 85, 0.24), 0 0 20px rgba(255, 232, 85, 0.72) !important;
+      transform: translateY(-1px) scale(1.03);
       z-index: 20;
     }
 
-    /* --- TV FULL-SCREEN OVERLAY MODALS (STATION PICKER, THEME PICKER, SETTINGS) --- */
+    /* --- TV FULL-SCREEN OVERLAY MODALS (SCALED CLEANLY INSIDE 1280x720 STAGE!) --- */
     .tv-overlay {
-      position: fixed;
-      inset: 0;
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
       z-index: 120;
-      background: rgba(6, 4, 14, 0.86);
-      backdrop-filter: blur(14px);
+      background: rgba(6, 4, 14, 0.88);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3vh 4vw;
+      padding: 24px 36px;
     }
     .tv-overlay.hidden { display: none !important; }
     .tv-overlay-card {
-      width: min(1180px, 92vw);
-      max-height: 88vh;
+      width: 1120px;
+      max-height: 640px;
       overflow-y: auto;
-      border-radius: 26px;
-      padding: 24px 28px;
+      border-radius: 24px;
+      padding: 20px 24px;
       background: var(--surface-modal);
       border: 2px solid var(--brass);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9), 0 0 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92);
       color: var(--brass-bright);
     }
     .tv-overlay-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--surface-bar-border);
     }
     .tv-overlay-head h2 {
       margin: 0;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 22px;
       color: var(--amber);
     }
     .tv-tile-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
     .tv-tile-btn {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 6px;
-      padding: 18px 18px;
-      border-radius: 16px;
+      gap: 5px;
+      padding: 15px 15px;
+      border-radius: 14px;
       border: 2px solid var(--surface-mini-btn-border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--brass-bright);
@@ -4684,34 +4737,38 @@
       border-color: #ffe855;
       background: rgba(255, 232, 85, 0.16);
     }
-    .tv-tile-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .tv-tile-sub {
-      font-size: 0.76rem;
-      color: var(--text-sub);
-    }
+    .tv-tile-title { font-size: 16px; font-weight: 800; }
+    .tv-tile-sub { font-size: 11.5px; color: var(--text-sub); }
 
-    /* Settings Drawer displayed as a crisp centered TV modal overlay */
+    /* Settings Drawer displayed as a crisp centered overlay inside the 1280x720 stage */
     body.tv-edition .drawer {
-      position: fixed !important;
-      inset: 4vh 5vw !important;
+      position: absolute !important;
+      top: 18px !important;
+      right: 26px !important;
+      bottom: 18px !important;
+      left: 26px !important;
       z-index: 115 !important;
-      max-height: 92vh !important;
+      max-height: none !important;
       overflow-y: auto !important;
-      border-radius: 24px !important;
-      padding: 22px 26px !important;
+      border-radius: 22px !important;
+      padding: 18px 22px !important;
       border: 2.5px solid var(--brass) !important;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 0 100vmax rgba(4, 3, 10, 0.82) !important;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.96), 0 0 0 1200px rgba(4, 3, 10, 0.84) !important;
     }
 
-    /* Zen / Alleen Klok mode in TV Edition — 100% pure pitch-black across ALL 7 themes! */
-    html:has(body.tv-edition.zen-mode),
+    /* Zen / Alleen Klok mode in TV Edition — 100% pure pitch-black across ALL 7 themes & older WebViews! */
+    html.zen-mode,
     body.tv-edition.zen-mode,
     body.tv-edition.zen-mode[class*="theme-"] {
       background: #000000 !important;
       background-image: none !important;
+    }
+    body.tv-edition.zen-mode .tv-stage-scaler {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      transform: none !important;
     }
     body.tv-edition.zen-mode[class*="theme-"] .grille,
     body.tv-edition.zen-mode[class*="theme-"] .jb-ornaments,
@@ -4766,7 +4823,7 @@
     }
     body.tv-edition.zen-mode[class*="theme-"] .clock {
       font-family: 'JetBrains Mono', monospace !important;
-      font-size: clamp(5rem, 15vw, 12.5rem) !important;
+      font-size: clamp(4.5rem, 15vw, 12.5rem) !important;
       font-weight: 700 !important;
       letter-spacing: 0.04em !important;
       line-height: 1 !important;
@@ -4775,21 +4832,21 @@
     }
     body.tv-edition.zen-mode.zen-clock-corner[class*="theme-"] .clock-row {
       position: fixed !important;
-      top: 22px !important;
-      left: 28px !important;
+      top: 18px !important;
+      left: 22px !important;
       min-height: 0 !important;
       align-items: flex-start !important;
       justify-content: flex-start !important;
       gap: 4px !important;
     }
     body.tv-edition.zen-mode.zen-clock-corner[class*="theme-"] .clock {
-      font-size: 1.65rem !important;
+      font-size: 1.45rem !important;
       font-weight: 600 !important;
       color: rgba(255, 255, 255, 0.56) !important;
       text-shadow: none !important;
     }
     body.tv-edition.zen-mode.zen-clock-corner[class*="theme-"] .source-tag {
-      font-size: 0.68rem !important;
+      font-size: 0.62rem !important;
       padding: 0 !important;
     }
     body.tv-edition.zen-mode.zen-clock-off[class*="theme-"] .clock-row {
@@ -4826,6 +4883,8 @@
   <!-- Live Churning Volumetric Steam Canvas (visible only in Station theme) -->
   <canvas class="station-steam-canvas" id="stationSteamCanvas" aria-hidden="true"></canvas>
 
+  <!-- Pixel-exact 1280x720 Auto-Scaled TV Stage (perfect fit on 960x540 Philips TV, 1080p & 4K!) -->
+  <div class="tv-stage-scaler" id="tvStageScaler">
   <main class="cabinet" id="cabinet" aria-label="Martin's Radio Mixer TV">
     <div class="jukebox-bulbs" id="jukeboxBulbs" aria-hidden="true"></div>
     <!-- Wurlitzer 1015 Art Deco Chrome & Ruby Arch Ornaments + Tubular Gloss Sheen (visible in Jukebox theme) -->
@@ -5342,7 +5401,7 @@
         </section>
         <div class="tv-remote-hint">
           <span>🎮 Afstandsbediening: ↑↓←→ Navigeer · OK Kies · ▶⏸ Start/Stop · ⏭ Skip · 🟡 Stijl · 🔵 Klok (Groot/Klein/Uit) · ◀ Terug</span>
-          <span>Firmware 6.7 TV Edition · Made by Martin Stroetinga</span>
+          <span>Firmware 6.8 TV Edition · Made by Martin Stroetinga</span>
         </div>
       </div>
 
@@ -5377,6 +5436,16 @@
                 <button class="mini-btn danger hidden" id="btnSpotifyLogout" type="button">Uitloggen</button>
               </div>
               <p class="hint" id="spotifyUserInfo">Niet ingelogd. Vul je Spotify Client ID in en log in om je eigen afspeellijst tijdens reclame te horen.</p>
+
+              <div style="margin-top:10px; padding:10px 12px; border-radius:12px; border:1.5px solid rgba(29, 185, 84, 0.55); background:rgba(29, 185, 84, 0.10);">
+                <div style="font-weight:800; font-size:0.8rem; color:#7bffca; margin-bottom:4px;">📺 Makkelijk koppelen op Philips TV (zonder zwart Spotify-inlogscherm!)</div>
+                <div class="hint" style="margin:0 0 6px;">Log 1× in op je <b>laptop/telefoon</b> op <b>martinstroetinga.github.io/radiomixer-tv/</b> → klik daar op <b>📤 Kopieer TV-Koppelcode</b> → plak de code hieronder op je TV (via Google Home toetsenbord) en klik <b>✓ Koppel TV</b>!</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <button class="mini-btn spotify-cta" id="btnCopyTvPairCode" type="button">📤 Kopieer TV-Koppelcode</button>
+                  <button class="mini-btn" id="btnApplyTvPairCode" type="button">✓ Koppel TV met code</button>
+                </div>
+                <textarea id="txtTvPairCode" rows="2" placeholder="Plak hier je MRMTV1:... koppelcode (of klik op 'Kopieer TV-Koppelcode' op je laptop)..."></textarea>
+              </div>
             </div>
 
             <div class="box">
@@ -5613,6 +5682,7 @@
       <div class="tv-tile-grid" id="tvThemeGrid"></div>
     </div>
   </div>
+  </div><!-- /#tvStageScaler -->
 
   <!-- Hidden legacy compatibility controls so 100% of verified JS hooks operate cleanly -->
   <div class="tv-hidden-compat" aria-hidden="true">
@@ -6103,7 +6173,7 @@
       if (window.location.protocol === "file:") {
         return "https://martinstroetinga.github.io/radiomixer-tv/";
       }
-      return window.location.origin + window.location.pathname;
+      return (window.location.origin + window.location.pathname).replace(/index\.html$/i, "");
     }
 
     /* =========================================================================
@@ -6379,6 +6449,7 @@
 
     function applyZenMode(enabled) {
       state.zenMode = !!enabled;
+      document.documentElement.classList.toggle("zen-mode", state.zenMode);
       document.body.classList.toggle("zen-mode", state.zenMode);
       const btn = $("btnZenMode");
       if (btn) btn.classList.toggle("active", state.zenMode);
@@ -6390,6 +6461,7 @@
         releaseScreenWakeLock();
       }
       fitFullscreenLayout();
+      if (typeof fitTvViewport === "function") fitTvViewport();
       updateAllUi();
     }
 
@@ -10579,7 +10651,86 @@
       return false;
     };
 
+    function fitTvViewport() {
+      const scaler = $("tvStageScaler");
+      if (!scaler) return;
+      if (state.zenMode) {
+        scaler.style.width = "100vw";
+        scaler.style.height = "100vh";
+        scaler.style.transform = "none";
+        return;
+      }
+      const vw = window.innerWidth || 960;
+      const vh = window.innerHeight || 540;
+      const scale = Math.max(0.45, Math.min(vw / 1280, vh / 720));
+      scaler.style.width = "1280px";
+      scaler.style.height = "720px";
+      scaler.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+    }
+
     function initTvEdition() {
+      fitTvViewport();
+      window.addEventListener("resize", fitTvViewport);
+      window.addEventListener("orientationchange", () => setTimeout(fitTvViewport, 120));
+
+      // Instant TV-Koppelcode (bypasses broken Philips Android TV WebView Spotify login!)
+      if ($("btnCopyTvPairCode")) {
+        $("btnCopyTvPairCode").addEventListener("click", async () => {
+          if (!state.spotifyTokens || !state.spotifyTokens.refresh_token) {
+            showToast("Log eerst in met Spotify (op laptop/telefoon) voordat je een TV-Koppelcode maakt.");
+            return;
+          }
+          const payload = {
+            c: state.settings.spotifyClientId || "",
+            t: state.spotifyTokens,
+            p: state.settings.playlistUri || "",
+            s: state.settings.stationId || "npo-radio2",
+            th: state.settings.theme || "jukebox",
+            sh: !!state.settings.shuffle
+          };
+          const code = "MRMTV1:" + utf8ToBase64(JSON.stringify(payload));
+          if ($("txtTvPairCode")) $("txtTvPairCode").value = code;
+          try {
+            await navigator.clipboard.writeText(code);
+            showToast("📤 TV-Koppelcode gekopieerd! Plak hem op je Philips TV onder Instellingen → Spotify.");
+          } catch (_) {
+            showToast("📤 TV-Koppelcode staat klaar in het vak hieronder — kopieer hem naar je TV!");
+          }
+        });
+      }
+      if ($("btnApplyTvPairCode")) {
+        $("btnApplyTvPairCode").addEventListener("click", async () => {
+          const raw = (($("txtTvPairCode") && $("txtTvPairCode").value) || "").trim();
+          if (!raw) { showToast("Plak eerst de MRMTV1:... koppelcode in het vak."); return; }
+          try {
+            const b64 = raw.replace(/^MRMTV1:/i, "").trim();
+            const obj = JSON.parse(base64ToUtf8(b64));
+            if (obj.c) state.settings.spotifyClientId = String(obj.c).trim();
+            if (obj.p) state.settings.playlistUri = obj.p;
+            if (obj.s) state.settings.stationId = obj.s;
+            if (obj.th) state.settings.theme = obj.th;
+            if (typeof obj.sh === "boolean") state.settings.shuffle = obj.sh;
+            saveSettings();
+            if (obj.t && obj.t.refresh_token) {
+              storeSpotifyTokens({
+                access_token: obj.t.access_token || "",
+                refresh_token: obj.t.refresh_token,
+                expires_in: Math.max(60, Math.floor(((obj.t.expires_at || 0) - Date.now()) / 1000))
+              });
+            }
+            syncInputsFromSettings();
+            await initSpotifySession();
+            updateAllUi();
+            if ($("txtTvPairCode")) $("txtTvPairCode").value = "";
+            showToast("🎉 Spotify gekoppeld op je Philips TV!");
+            addLog("📺 Spotify-sessie succesvol gekoppeld via TV-Koppelcode!", "ok");
+          } catch (e) {
+            showToast("Ongeldige koppelcode — kopieer de volledige MRMTV1:... tekst opnieuw.");
+            addLog("TV-Koppelcode fout: " + e.message, "warn");
+          }
+        });
+      }
+
       if ($("btnTvStations")) $("btnTvStations").addEventListener("click", () => openTvStationPicker(true));
       if ($("btnCloseTvStations")) $("btnCloseTvStations").addEventListener("click", () => { openTvStationPicker(false); focusTvElement($("btnTvStations")); });
       if ($("btnTvThemes")) $("btnTvThemes").addEventListener("click", () => openTvThemePicker(true));
@@ -10687,10 +10838,12 @@
 
       // Sync initial hero card + auto-focus START button so 1 press of OK plays immediately!
       syncJukeboxFlipCard(false);
-      setTimeout(() => focusTvElement($("btnPower")), 120);
-      addLog("📺 Philips Android TV 16:9 Edition (v6.7) actief — bediening met afstandsbediening (↑↓←→ + OK) gereed!", "ok");
+      fitTvViewport();
+      setTimeout(() => { fitTvViewport(); focusTvElement($("btnPower")); }, 120);
+      addLog(`📺 Philips Android TV 16:9 Edition (v6.8 · ${window.innerWidth}×${window.innerHeight} → 1280×720 schaal) gereed!`, "ok");
     }
 
+    fitTvViewport();
     boot().then(() => initTvEdition());
   </script>
   <!-- Officiële Spotify Web Playback SDK (laadt ná onSpotifyWebPlaybackSDKReady) -->
