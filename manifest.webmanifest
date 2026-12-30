@@ -1,0 +1,17 @@
+{
+  "name": "Martin's Radio Mixer TV",
+  "short_name": "Radio Mixer TV",
+  "description": "16:9 Philips Ambilight Android TV Edition — Nederlandse Radio x Spotify Premium zonder reclame.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0416",
+  "theme_color": "#200630",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23200630'/%3E%3Crect x='14' y='14' width='164' height='164' rx='34' fill='none' stroke='%23ff73c8' stroke-width='10'/%3E%3Ccircle cx='96' cy='96' r='44' fill='%23140522' stroke='%23ffe855' stroke-width='5'/%3E%3Ccircle cx='96' cy='96' r='16' fill='%23ff2a78'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
