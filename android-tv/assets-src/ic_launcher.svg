@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="ibg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#470d57"/>
+      <stop offset="100%" stop-color="#11031e"/>
+    </linearGradient>
+    <linearGradient id="ineon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4226"/>
+      <stop offset="35%" stop-color="#ffe855"/>
+      <stop offset="68%" stop-color="#ff73c8"/>
+      <stop offset="100%" stop-color="#63eaff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#ibg)"/>
+  <rect x="14" y="14" width="164" height="164" rx="34" fill="none" stroke="url(#ineon)" stroke-width="10"/>
+  <rect x="14" y="14" width="164" height="164" rx="34" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.7"/>
+  <circle cx="96" cy="92" r="46" fill="#140522" stroke="#ffe855" stroke-width="4"/>
+  <circle cx="96" cy="92" r="32" fill="none" stroke="#7ceeff" stroke-width="2" opacity="0.75"/>
+  <circle cx="96" cy="92" r="16" fill="#ff2a78"/>
+  <circle cx="96" cy="92" r="5" fill="#ffffff"/>
+  <text x="96" y="156" font-family="monospace" font-size="16" font-weight="bold" fill="#ffe855" text-anchor="middle">RADIO TV</text>
+</svg>
