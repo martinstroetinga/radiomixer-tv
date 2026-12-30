@@ -5401,7 +5401,7 @@
         </section>
         <div class="tv-remote-hint">
           <span>🎮 Afstandsbediening: ↑↓←→ Navigeer · OK Kies · ▶⏸ Start/Stop · ⏭ Skip · 🟡 Stijl · 🔵 Klok (Groot/Klein/Uit) · ◀ Terug</span>
-          <span>Firmware 6.8 TV Edition · Made by Martin Stroetinga</span>
+          <span>Firmware 6.9 TV Edition · Made by Martin Stroetinga</span>
         </div>
       </div>
 
@@ -5444,7 +5444,7 @@
                   <button class="mini-btn spotify-cta" id="btnCopyTvPairCode" type="button">📤 Kopieer TV-Koppelcode</button>
                   <button class="mini-btn" id="btnApplyTvPairCode" type="button">✓ Koppel TV met code</button>
                 </div>
-                <textarea id="txtTvPairCode" rows="2" placeholder="Plak hier je MRMTV1:... koppelcode (of klik op 'Kopieer TV-Koppelcode' op je laptop)..."></textarea>
+                <input type="text" id="txtTvPairCode" autocomplete="off" placeholder="Klik OK hier en plak je MRMTV1:... koppelcode..." />
               </div>
             </div>
 
@@ -10520,7 +10520,7 @@
     }
 
     function getVisibleTvFocusables(root) {
-      const sel = "button:not([disabled]), select:not([disabled]), input:not([disabled]):not([tabindex='-1']), a[href], .tv-focusable";
+      const sel = "button:not([disabled]), select:not([disabled]), input:not([disabled]):not([tabindex='-1']), textarea:not([disabled]), a[href], .tv-focusable";
       return Array.from(root.querySelectorAll(sel)).filter((el) => {
         if (el.closest(".hidden") || el.closest(".tv-hidden-compat")) return false;
         const r = el.getBoundingClientRect();
@@ -10701,7 +10701,14 @@
       if ($("btnApplyTvPairCode")) {
         $("btnApplyTvPairCode").addEventListener("click", async () => {
           const raw = (($("txtTvPairCode") && $("txtTvPairCode").value) || "").trim();
-          if (!raw) { showToast("Plak eerst de MRMTV1:... koppelcode in het vak."); return; }
+          if (!raw) {
+            if ($("txtTvPairCode")) {
+              focusTvElement($("txtTvPairCode"));
+              try { $("txtTvPairCode").click(); } catch (_) {}
+            }
+            showToast("Plak nu je MRMTV1:... koppelcode in het vak (toetsenbord op Google Home).");
+            return;
+          }
           try {
             const b64 = raw.replace(/^MRMTV1:/i, "").trim();
             const obj = JSON.parse(base64ToUtf8(b64));
@@ -10727,6 +10734,15 @@
           } catch (e) {
             showToast("Ongeldige koppelcode — kopieer de volledige MRMTV1:... tekst opnieuw.");
             addLog("TV-Koppelcode fout: " + e.message, "warn");
+          }
+        });
+      }
+
+      if ($("txtTvPairCode")) {
+        $("txtTvPairCode").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && $("txtTvPairCode").value.trim()) {
+            e.preventDefault();
+            if ($("btnApplyTvPairCode")) $("btnApplyTvPairCode").click();
           }
         });
       }
@@ -10762,13 +10778,18 @@
       if ($("btnTvVolDown")) $("btnTvVolDown").addEventListener("click", () => applyTvVol(-5));
       if ($("btnTvVolUp")) $("btnTvVolUp").addEventListener("click", () => applyTvVol(5));
 
-      // Add a close button header inside Settings drawer for easy TV Back/OK exit
+      // Add a close + hard-refresh header inside Settings drawer for easy TV Back/OK exit & 1-click updates
       const drawerEl = $("drawer");
       if (drawerEl && !$("btnTvCloseDrawer")) {
         const closeRow = document.createElement("div");
-        closeRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;";
-        closeRow.innerHTML = `<strong style="font-size:1.15rem; color:var(--amber);">⚙️ TV Instellingen &amp; Spotify</strong><button class="mini-btn" id="btnTvCloseDrawer" type="button">✕ Sluit (Terug)</button>`;
+        closeRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;";
+        closeRow.innerHTML = `<strong style="font-size:1.15rem; color:var(--amber);">⚙️ TV Instellingen &amp; Spotify (v6.9)</strong><div style="display:flex; gap:8px;"><button class="mini-btn" id="btnTvHardReload" type="button" title="Haal direct de nieuwste versie op van GitHub">↻ Ververs app</button><button class="mini-btn" id="btnTvCloseDrawer" type="button">✕ Sluit (Terug)</button></div>`;
         drawerEl.insertBefore(closeRow, drawerEl.firstChild);
+        $("btnTvHardReload").addEventListener("click", () => {
+          showToast("↻ Nieuwste versie ophalen…");
+          const base = window.location.origin + window.location.pathname;
+          window.location.replace(base + "?v=" + Date.now());
+        });
         $("btnTvCloseDrawer").addEventListener("click", () => {
           drawerEl.classList.add("hidden");
           focusTvElement($("btnToggleDrawer"));
@@ -10787,7 +10808,11 @@
           }
           return;
         }
-        if (inText) return;
+        if (inText) {
+          if (e.key === "ArrowUp")   { e.preventDefault(); moveTvSpatialFocus("up"); }
+          if (e.key === "ArrowDown") { e.preventDefault(); moveTvSpatialFocus("down"); }
+          return;
+        }
 
         if (state.zenMode && (e.key === "Enter" || e.key === " ")) {
           const activeZenBtn = document.activeElement && $("zenControls") && $("zenControls").contains(document.activeElement);
