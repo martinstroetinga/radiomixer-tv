@@ -1,0 +1,80 @@
+name: Build Android TV APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android-tv/**'
+      - '.github/workflows/build-tv-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Android TV Banner & Launcher PNGs from SVG
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          mkdir -p android-tv/app/src/main/res/drawable-xhdpi
+          mkdir -p android-tv/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android-tv/app/src/main/res/mipmap-xxxhdpi
+          rsvg-convert -w 320 -h 180 android-tv/assets-src/tv_banner.svg -o android-tv/app/src/main/res/drawable-xhdpi/tv_banner.png
+          rsvg-convert -w 144 -h 144 android-tv/assets-src/ic_launcher.svg -o android-tv/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          rsvg-convert -w 192 -h 192 android-tv/assets-src/ic_launcher.svg -o android-tv/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: Create Release Signing Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/radiomixer-tv.jks" \
+            -alias radiomixertv \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass radiomixer2026 -keypass radiomixer2026 \
+            -dname "CN=Martins Radio Mixer TV, OU=TV, O=Martin Stroetinga, L=NL, C=NL"
+
+      - name: Build Signed Release APK
+        working-directory: android-tv
+        env:
+          TV_KEYSTORE_PATH: ${{ runner.temp }}/radiomixer-tv.jks
+          TV_KEYSTORE_PASS: radiomixer2026
+          TV_KEY_ALIAS: radiomixertv
+          TV_KEY_PASS: radiomixer2026
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../Martins-Radio-Mixer-TV.apk
+          ls -lh ../Martins-Radio-Mixer-TV.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Martins-Radio-Mixer-TV-APK
+          path: Martins-Radio-Mixer-TV.apk
+
+      - name: Publish Direct Download Release (tv-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view tv-latest >/dev/null 2>&1; then
+            gh release upload tv-latest Martins-Radio-Mixer-TV.apk --clobber
+          else
+            gh release create tv-latest Martins-Radio-Mixer-TV.apk \
+              --title "Martin's Radio Mixer TV (Android TV APK)" \
+              --notes "16:9 Philips Ambilight Android TV App voor Martin's Radio Mixer (laadt automatisch https://martinstroetinga.github.io/radiomixer-tv/ vanaf GitHub Pages!). Directe downloadlink voor Downloader-app op Android TV."
+          fi
